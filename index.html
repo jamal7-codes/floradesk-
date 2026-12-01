@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FloraDesk</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-green-50 text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-green-700 text-white px-6 py-4">
+
+        <div class="flex flex-col sm:flex-row justify-between items-center gap-3">
+
+            <h1 class="text-2xl font-bold">🌱 FloraDesk</h1>
+
+            <nav class="flex gap-6 text-sm">
+                <a href="#dashboard">Dashboard</a>
+                <a href="#plants-section">Inventory</a>
+                <a href="#weather">Weather</a>
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main class="w-full px-4 py-6 sm:px-6 lg:px-10">
+
+        <section class="mb-8">
+            <h2 class="text-2xl font-bold text-green-900">Welcome to FloraDesk</h2>
+
+        </section>
+
+        <!-- Dashboard -->
+        <section id="dashboard" class="mb-6">
+            <h2 class="text-xl font-bold mb-3">Dashboard Overview</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+
+                <article class="bg-white p-5 rounded-xl shadow-sm border border-green-100">
+                    <p class="text-sm text-gray-500">Plant Types in Stock</p>
+                    <p id="kpi-references" class="text-3xl font-bold">0</p>
+                </article>
+
+                <article class="bg-white p-5 rounded-xl shadow-sm border border-green-100">
+                    <p class="text-sm text-gray-500">Units in Stock</p>
+                    <p id="kpi-quantity" class="text-3xl font-bold">0</p>
+                </article>
+
+                <article class="bg-white p-5 rounded-xl shadow-sm border border-green-100">
+                    <p class="text-sm text-gray-500">Stock Value (DH)</p>
+                    <p id="kpi-value" class="text-3xl font-bold">0</p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- search filter and sort -->
+        <section class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 mb-6">
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+
+
+                <div>
+                    <label for="search-input" class="block text-sm">Search</label>
+                    <input id="search-input" type="search" placeholder="Search for a plant..."
+                        class="border p-2 rounded w-full">
+                </div>
+
+                <div>
+                    <label for="category-filter" class="block text-sm">Category</label>
+                    <select id="category-filter" class="border p-2 rounded w-full">
+                        <option value="all">All</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="sort-select" class="block text-sm">Sort By</label>
+                    <select id="sort-select" class="border p-2 rounded w-full">
+                        <option value="name-asc">Name (A-Z)</option>
+                        <option value="name-desc">Name (Z-A)</option>
+                        <option value="price-asc">Price (Low to High)</option>
+                        <option value="price-desc">Price (High to Low)</option>
+                        <option value="quantity-asc">Stock (Low to High)</option>
+                        <option value="quantity-desc">Stock (High to Low)</option>
+                    </select>
+                </div>
+
+                <div class="flex items-end">
+                    <button id="add-plant-btn" class="bg-green-700 text-white px-4 py-2 rounded w-full">
+                        + Add a Plant
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- add edite -->
+        <section id="form-section" class="hidden bg-white p-4 rounded shadow mb-6">
+
+            <h2 id="form-title" class="text-xl font-bold mb-3">
+                Add a Plant
+            </h2>
+
+            <form id="plant-form" novalidate>
+
+                <input type="hidden" id="plant-id">
+
+                <!--Name -->
+                <div class="mb-3">
+                    <label for="plant-name" class="block text-sm">Name</label>
+                    <input id="plant-name" type="text" class="border p-2 rounded w-full"
+                        aria-describedby="plant-name-error">
+                    <p id="plant-name-error" class="hidden text-red-600 text-sm"></p>
+                </div>
+
+                <!-- Category -->
+                <div class="mb-3">
+                    <label for="plant-category" class="block text-sm">Category</label>
+                    <select id="plant-category" class="border p-2 rounded w-full"
+                        aria-describedby="plant-category-error">
+                        <option value="">Choose...</option>
+                    </select>
+                    <p id="plant-category-error" class="hidden text-red-600 text-sm"></p>
+                </div>
+
+                <!--  Exposure -->
+                <div class="mb-3">
+                    <label for="plant-exposition" class="block text-sm">Sunlight Exposure</label>
+                    <select id="plant-exposition" class="border p-2 rounded w-full"
+                        aria-describedby="plant-exposition-error">
+                        <option value="">Choose...</option>
+                        <option value="Plein soleil">Full Sun</option>
+                        <option value="Mi-ombre">Partial Shade</option>
+                        <option value="Lumière indirecte">Indirect Light</option>
+                        <option value="Ombre">Shade</option>
+                    </select>
+                    <p id="plant-exposition-error" class="hidden text-red-600 text-sm"></p>
+                </div>
+
+                <!-- Quantity -->
+                <div class="mb-3">
+                    <label for="plant-quantity" class="block text-sm">Quantity</label>
+                    <input id="plant-quantity" type="number" min="0" step="1" class="border p-2 rounded w-full"
+                        aria-describedby="plant-quantity-error">
+                    <p id="plant-quantity-error" class="hidden text-red-600 text-sm"></p>
+                </div>
+
+                <!-- Price -->
+                <div class="mb-3">
+                    <label for="plant-price" class="block text-sm">Unit Price (DH)</label>
+                    <input id="plant-price" type="number" min="0" step="0.01" class="border p-2 rounded w-full"
+                        aria-describedby="plant-price-error">
+                    <p id="plant-price-error" class="hidden text-red-600 text-sm"></p>
+                </div>
+
+                <!-- Image -->
+                <div class="mb-3">
+                    <label for="plant-image" class="block text-sm">Image URL (Optional)</label>
+                    <input id="plant-image" type="url" class="border p-2 rounded w-full"
+                        aria-describedby="plant-image-error">
+                    <p id="plant-image-error" class="hidden text-red-600 text-sm"></p>
+                </div>
+
+                <p id="form-message" aria-live="polite" class="hidden text-green-700 mb-3"></p>
+
+                <button type="submit" class="bg-green-700 text-white px-4 py-2 rounded">
+                    Save
+                </button>
+
+                <button type="button" id="cancel-btn" class="border px-4 py-2 rounded">
+                    Cancel
+                </button>
+
+            </form>
+        </section>
+
+        <!--  Plants inventory -->
+        <section id="plants-section">
+
+            <h2 class="text-xl font-bold mb-3">Plant Inventory</h2>
+
+            <p id="plants-loader" class="hidden">Loading plants...</p>
+
+            <p id="plants-error" role="alert" class="hidden text-red-600"></p>
+
+            <!--  Plants grid-->
+            <div id="plants-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- JavaScript will display plant cards here -->
+            </div>
+
+            <!-- Empty state -->
+            <div id="empty-state" class="hidden bg-white p-6 rounded shadow text-center">
+                <p class="font-bold">No plants found</p>
+                <p class="text-sm text-gray-500">
+                    Try another search or add a plant.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- Weather -->
+        <section id="weather" class="bg-white p-4 rounded-xl  shadow-sm border border-gray-100">
+            <div class="mb-5">
+                <h2 class="text-xl font-bold ">Nursery Weather</h2>
+                <p class="text-sm text-gray-500 mt-1">Check weather condition to help care for your plants.</p>
+            </div>
+
+
+            <div class="flex flex-col sm:flex-row sm:items-end gap-3">
+
+                <div class="w-full sm:max-w-sm">
+                    <label for="city-input" class="block text-sm">City</label>
+                    <input id="city-input" type="text" value="Casablanca"
+                        class="border border-gray-300 p-2.5 rounded-lg w-full focus:outline-none focus:ring-2 focus:ring-green-500">
+                </div>
+
+                <div class="flex items-end">
+                    <button id="weather-btn"
+                        class="bg-green-700 hover:bg-green-800 text-white px-6 py-2.5 rounded-lg w-full sm:w-auto">
+                        Check Weather
+                    </button>
+                </div>
+
+            </div>
+
+            <p id="weather-loader" class="hidden mt-3">Loading...</p>
+
+            <p id="weather-error" role="alert" class="hidden mt-3 text-red-600"></p>
+
+            <div id="weather-result" class="hidden mt-3 space-y-2">
+
+                <p>City: <span id="weather-city"></span></p>
+                <p>Temperature: <span id="weather-temp"></span></p>
+                <p>Wind: <span id="weather-wind"></span></p>
+                <p>Precipitation: <span id="weather-rain"></span></p>
+
+                <p id="weather-advice" class="font-bold text-green-700"></p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center text-sm text-gray-500 p-4 mt-6">
+        © 2026 FloraDesk. All rights reserved.
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+
+</body>
+
+</html>

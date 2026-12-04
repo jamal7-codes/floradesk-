@@ -94,3 +94,49 @@ export function displayPlants(plants) {
     });
 }
 
+// Show the error message under a field
+export function showError(input, errorElement, message) {
+    errorElement.textContent = message;
+    errorElement.classList.remove("hidden");
+    input.setAttribute("aria-invalid", "true");
+}
+
+// Hide the error message
+export function hideError(input, errorElement) {
+    errorElement.textContent = "";
+    errorElement.classList.add("hidden");
+    input.setAttribute("aria-invalid", "false");
+}
+
+// Weather
+export function showWeather(city, weather) {
+
+    const weatherCity = document.getElementById("weather-city");
+    weatherCity.textContent = city;
+
+    const weatherTemp = document.getElementById("weather-temp");
+    weatherTemp.textContent = `${weather.temperature_2m} °C`;
+
+    const weatherWind = document.getElementById("weather-wind");
+    weatherWind.textContent = `${weather.wind_speed_10m} km/h`;
+
+    const weatherRain = document.getElementById("weather-rain");
+    weatherRain.textContent = `${weather.precipitation} mm`;
+
+    const weatherAdvice = document.getElementById("weather-advice");
+    const weatherResult = document.getElementById("weather-result");
+
+    if (weather.precipitation > 0) {
+        weatherAdvice.textContent = "Risk of rain: reduce outdoor watering.";
+    } else if (weather.temperature_2m >= 35) {
+        weatherAdvice.textContent = "High heat: watch the hydration of your plants.";
+    } else if (weather.temperature_2m <= 5) {
+        weatherAdvice.textContent = "Cold: protect your plants from frost.";
+    } else if (weather.wind_speed_10m >= 30) {
+        weatherAdvice.textContent = "Strong wind: protect fragile plants.";
+    } else {
+        weatherAdvice.textContent = "Good conditions: water your plants as usual.";
+    }
+
+    weatherResult.classList.remove("hidden");
+}

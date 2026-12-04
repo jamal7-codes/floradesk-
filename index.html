@@ -16,7 +16,7 @@
 
         <div class="flex flex-col sm:flex-row justify-between items-center gap-3">
 
-            <h1 class="text-2xl font-bold">🌱 FloraDesk</h1>
+            <h1 class="text-2xl font-bold">🌻 FloraDesk</h1>
 
             <nav class="flex gap-6 text-sm">
                 <a href="#dashboard">Dashboard</a>
@@ -30,6 +30,7 @@
 
     <main class="w-full px-4 py-6 sm:px-6 lg:px-10">
 
+ 
         <section class="mb-8">
             <h2 class="text-2xl font-bold text-green-900">Welcome to FloraDesk</h2>
 
@@ -37,24 +38,81 @@
 
         <!-- Dashboard -->
         <section id="dashboard" class="mb-6">
-            <h2 class="text-xl font-bold mb-3">Dashboard Overview</h2>
+            <h2 class="text-xl font-bold mb-3 ">Dashboard Overview</h2>
+            <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                 <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4">
 
-                <article class="bg-white p-5 rounded-xl shadow-sm border border-green-100">
-                    <p class="text-sm text-gray-500">Plant Types in Stock</p>
-                    <p id="kpi-references" class="text-3xl font-bold">0</p>
-                </article>
+                    <article
+                        class="flex flex-col justify-center bg-white p-5 rounded-xl shadow-sm border border-green-100">
+                        <p class="text-sm text-gray-500">Plant Types in Stock</p>
+                        <p id="kpi-references" class="text-3xl font-bold">0</p>
+                    </article>
 
-                <article class="bg-white p-5 rounded-xl shadow-sm border border-green-100">
-                    <p class="text-sm text-gray-500">Units in Stock</p>
-                    <p id="kpi-quantity" class="text-3xl font-bold">0</p>
-                </article>
+                    <article
+                        class="flex flex-col justify-center bg-white p-5 rounded-xl shadow-sm border border-green-100">
+                        <p class="text-sm text-gray-500">Units in Stock</p>
+                        <p id="kpi-quantity" class="text-3xl font-bold">0</p>
+                    </article>
 
-                <article class="bg-white p-5 rounded-xl shadow-sm border border-green-100">
-                    <p class="text-sm text-gray-500">Stock Value (DH)</p>
-                    <p id="kpi-value" class="text-3xl font-bold">0</p>
-                </article>
+                    <article
+                        class="flex flex-col justify-center bg-white p-5 rounded-xl shadow-sm border border-green-100">
+                        <p class="text-sm text-gray-500">Stock Value (DH)</p>
+                        <p id="kpi-value" class="text-3xl font-bold">0</p>
+                    </article>
+
+                </div>
+                 <aside class="lg:col-span-2">
+                    <!-- Weather -->
+                    <section id="weather"
+                        class="h-full bg-white p-4 sm:p-6 rounded-xl shadow-sm border border-gray-100">
+                        <div class="mb-5">
+                            <h2 class="text-xl font-bold ">Nursery Weather</h2>
+                            <p class="text-sm text-gray-500 mt-1">Check weather condition to help care for your plants.
+                            </p>
+                        </div>
+
+
+                        <div class="flex flex-col sm:flex-row sm:items-end gap-3">
+
+                            <div class="w-full sm:max-w-sm">
+                                <label for="city-input" class="block text-sm">City</label>
+                                <input id="city-input" type="text" value="Casablanca"
+                                    class="border border-gray-300 p-2.5 rounded-lg w-full focus:outline-none focus:ring-2 focus:ring-green-500">
+                            </div>
+
+                            <div class="flex items-end">
+                                <button id="weather-btn"
+                                    class="bg-green-700 hover:bg-green-800 text-white px-6 py-2.5 rounded-lg w-full sm:w-auto">
+                                    Check Weather
+                                </button>
+                            </div>
+
+                        </div>
+
+                        <p id="weather-loader" class="hidden mt-3">Loading...</p>
+
+                        <p id="weather-error" role="alert" class="hidden mt-3 text-red-600"></p>
+
+                         <div id="weather-result" class="hidden mt-4">
+
+                            <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+
+                                <p class="bg-green-50 rounded-lg p-3 text-sm">City: <span id="weather-city"></span></p>
+                                <p class="bg-green-50 rounded-lg p-3 text-sm">Temperature: <span
+                                        id="weather-temp"></span></p>
+                                <p class="bg-green-50 rounded-lg p-3 text-sm">Wind: <span id="weather-wind"></span></p>
+                                <p class="bg-green-50 rounded-lg p-3 text-sm">Precipitation: <span
+                                        id="weather-rain"></span></p>
+
+                                <p id="weather-advice" class="col-span-2 lg:col-span-4 font-bold text-green-700"></p>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+                </aside>
 
             </div>
         </section>
@@ -73,21 +131,27 @@
                 </div>
 
                 <div>
+
+
                     <label for="category-filter" class="block text-sm">Category</label>
                     <select id="category-filter" class="border p-2 rounded w-full">
                         <option value="all">All</option>
+                        <option value="Aromatique">Aromatique</option>
+                        <option value="Plante d'intérieur">Plante d'intérieur</option>
+                        <option value="Arbre fruitier">Arbre fruitier</option>
+                        <option value="Succulente">Succulente</option>
+                        <option value="Plante ornementale">Plante ornementale</option>
                     </select>
                 </div>
 
                 <div>
                     <label for="sort-select" class="block text-sm">Sort By</label>
                     <select id="sort-select" class="border p-2 rounded w-full">
+                        <option>choose...</option>
                         <option value="name-asc">Name (A-Z)</option>
                         <option value="name-desc">Name (Z-A)</option>
                         <option value="price-asc">Price (Low to High)</option>
                         <option value="price-desc">Price (High to Low)</option>
-                        <option value="quantity-asc">Stock (Low to High)</option>
-                        <option value="quantity-desc">Stock (High to Low)</option>
                     </select>
                 </div>
 
@@ -125,6 +189,11 @@
                     <select id="plant-category" class="border p-2 rounded w-full"
                         aria-describedby="plant-category-error">
                         <option value="">Choose...</option>
+                        <option value="Aromatique">Aromatique</option>
+                        <option value="Plante d'intérieur">Plante d'intérieur</option>
+                        <option value="Arbre fruitier">Arbre fruitier</option>
+                        <option value="Succulente">Succulente</option>
+                        <option value="Plante ornementale">Plante ornementale</option>
                     </select>
                     <p id="plant-category-error" class="hidden text-red-600 text-sm"></p>
                 </div>
@@ -192,6 +261,8 @@
             <!--  Plants grid-->
             <div id="plants-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <!-- JavaScript will display plant cards here -->
+
+                <div id="mylist" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
             </div>
 
             <button id="see-more">See More</button>
@@ -206,47 +277,7 @@
 
         </section>
 
-        <!-- Weather -->
-        <section id="weather" class="bg-white p-4 rounded-xl  shadow-sm border border-gray-100">
-            <div class="mb-5">
-                <h2 class="text-xl font-bold ">Nursery Weather</h2>
-                <p class="text-sm text-gray-500 mt-1">Check weather condition to help care for your plants.</p>
-            </div>
 
-
-            <div class="flex flex-col sm:flex-row sm:items-end gap-3">
-
-                <div class="w-full sm:max-w-sm">
-                    <label for="city-input" class="block text-sm">City</label>
-                    <input id="city-input" type="text" value="Casablanca"
-                        class="border border-gray-300 p-2.5 rounded-lg w-full focus:outline-none focus:ring-2 focus:ring-green-500">
-                </div>
-
-                <div class="flex items-end">
-                    <button id="weather-btn"
-                        class="bg-green-700 hover:bg-green-800 text-white px-6 py-2.5 rounded-lg w-full sm:w-auto">
-                        Check Weather
-                    </button>
-                </div>
-
-            </div>
-
-            <p id="weather-loader" class="hidden mt-3">Loading...</p>
-
-            <p id="weather-error" role="alert" class="hidden mt-3 text-red-600"></p>
-
-            <div id="weather-result" class="hidden mt-3 space-y-2">
-
-                <p>City: <span id="weather-city"></span></p>
-                <p>Temperature: <span id="weather-temp"></span></p>
-                <p>Wind: <span id="weather-wind"></span></p>
-                <p>Precipitation: <span id="weather-rain"></span></p>
-
-                <p id="weather-advice" class="font-bold text-green-700"></p>
-
-            </div>
-
-        </section>
 
     </main>
 

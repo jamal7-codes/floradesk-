@@ -3,31 +3,30 @@
 FloraDesk is a responsive front-end web app that helps a plant nursery manage its stock and check the local weather.
 It was built in 5 days as an individual project at YouCode (Sprint: JavaScript, DOM, API and Git workflow), with **vanilla JavaScript only** (no framework).
 
-**Live demo:** <https://floradesk-rho.vercel.app/>
-**Project board:** <https://mrjamallahssaini.atlassian.net/jira/software/projects/SCRUM/boards/1?filter=&groupBy=none>
-
+- **Live demo:** <https://floradesk-rho.vercel.app/>
+- **Project board:** <https://mrjamallahssaini.atlassian.net/jira/software/projects/SCRUM/boards/1?filter=&groupBy=none>
 
 ## Features
 
-- **Dashboard (KPIs):** number of plant types in stock, total units, and total stock value in DH, calculated with `filter` and `reduce`.
-- **Plant inventory:** responsive grid of cards loaded from a local `plants.json` file, with a **See More** button.
-- **Critical stock alert:** a red "Critical Stock" badge appears when a plant has 5 units or less.
-- **Full CRUD:** add, edit, and delete plants (delete asks for confirmation). The grid and the KPIs update without reloading the page.
-- **Form validation with Regex:** name, category, exposure, quantity (whole number), price (positive number), and optional image URL, with accessible error messages under each field.
-- **Search, filter and sort:** search by common or scientific name, filter by category, sort by name, price, and stock.
-- **Weather widget (Open-Meteo API):** type a city, get the temperature, wind, precipitation, and a simple care tip for the plants.
-- **Interface states:** loading indicator, empty state, and clear error messages (network error, city not found).
-- **Responsive and accessible:** mobile, tablet, and desktop layouts, semantic HTML5, labels linked to inputs, and ARIA attributes (`aria-invalid`, `aria-describedby`, `aria-live`).
-- **Bonus:** <data saved in `localStorage` / deployed online – keep only what you did>
+- **Dashboard:** Display total plant references, stock quantity, and inventory value (DH).
+- **Plant Management:** Add, edit, and delete plants.
+- **Critical Stock Alert:** Highlight plants with 5 units or less.
+- **Search, Filter & Sort:** Find plants by name, filter by category, and sort by name, price, or quantity.
+- **Form Validation:** Validate user input using Regular Expressions (Regex).
+- **Weather Widget:** Display temperature, wind speed, and precipitation using the Open-Meteo API.
+- **Data Persistence:** Save inventory changes using localStorage.
+- **Responsive Design:** Adapt to mobile, tablet, and desktop screens.
 
 ## Technologies
 
-- HTML5 (semantic tags)
-- Tailwind CSS (CDN)
-- JavaScript ES6+ (modules, `async/await`, `fetch`)
-- [Open-Meteo](https://open-meteo.com/) Geocoding and Forecast APIs (no API key needed)
-- Git and GitHub (conventional commits)
-- Jira (Agile board with user stories)
+- **HTML5:** Semantic page structure.
+- **Tailwind CSS:** Responsive styling.
+- **JavaScript ES6+:** DOM manipulation, modules, CRUD operations, and asynchronous programming.
+- **Fetch API:** Load JSON data and retrieve weather information.
+- **Open-Meteo API:** Weather and geocoding services.
+- **LocalStorage:** Save inventory data.
+- **Git & GitHub:** Version control.
+- **Jira:** Project and task management.
 
 ## Project structure
 
@@ -47,23 +46,29 @@ floradesk/
  
  
 
-## User stories
+## User Stories
 
-| ID | As a... | I must... | So that... |
-|---|---|---|---|
-| US-01 | Nursery manager | Access a clear, responsive and accessible interface on mobile and PC | I can manage my stock from the greenhouse as well as from the office |
-| US-02 | Nursery manager | View the plants loaded from the JSON file and add a new plant through a form validated in real time | I can record my new arrivals without input errors |
-| US-03 | Nursery manager | Edit the information of an existing plant (quantity, price, category) | I can keep my inventory up to date without deleting the record |
-| US-04 | Nursery manager | Delete a plant after a confirmation | I can avoid accidental deletion of references |
-| US-05 | Nursery manager | View a summary dashboard and spot the "Critical Stock" badges | I can track the value of my stock and plan restocking |
-| US-06 | Nursery manager | Choose or enter my nursery's city to see the real-time weather | I can adapt maintenance and watering to the day's weather |
-| US-07 | Nursery manager | Search by keyword, filter by category, and sort by name, price or stock | I can instantly find a specific plant |
-| US-08 | Nursery manager | See a clear message if the list is empty or if the weather API fails | I can understand the state of the app without it blocking |
+| ID | User Story |
+|---|---|
+| US-01 | As a nursery manager, I want a responsive interface to manage my inventory. |
+| US-02 | As a nursery manager, I want to view and add plants to my inventory. |
+| US-03 | As a nursery manager, I want to edit existing plant information. |
+| US-04 | As a nursery manager, I want to delete plants after confirmation. |
+| US-05 | As a nursery manager, I want to monitor stock levels and inventory value. |
+| US-06 | As a nursery manager, I want to check the weather in my city. |
+| US-07 | As a nursery manager, I want to search, filter, and sort plants easily. |
+| US-08 | As a nursery manager, I want clear messages when errors occur or no plants are found. |
 
 ## Git workflow
 
 Commits follow the *conventional commits* style: `feat:`, `fix:`, `style:`, `docs:`.
  
 ## Author
+**Jamal lahssaini** – Web and Mobile Web Developer Student at YouCode.
 
-<Your jamal> – YouCode student, Web and Mobile Web Developer track.
+ 
+## Conclusion
+
+FloraDesk helped me strengthen my skills in JavaScript, DOM manipulation, API integration, CRUD operations, and data management. This project also allowed me to practice Git/GitHub workflows and Agile project management while building a complete responsive web application.
+
+ 

@@ -3,7 +3,7 @@
 FloraDesk is a responsive front-end web app that helps a plant nursery manage its stock and check the local weather.
 It was built in 5 days as an individual project at YouCode (Sprint: JavaScript, DOM, API and Git workflow), with **vanilla JavaScript only** (no framework).
 
-**Live demo:** <>
+**Live demo:** <https://floradesk-rho.vercel.app/>
 **Project board:** <https://mrjamallahssaini.atlassian.net/jira/software/projects/SCRUM/boards/1?filter=&groupBy=none>
 
 

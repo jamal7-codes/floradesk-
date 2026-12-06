@@ -1,4 +1,3 @@
-
 const plantsLoader = document.getElementById("plants-loader");
 const plantsError = document.getElementById("plants-error");
 const plantsGrid = document.getElementById("plants-grid");

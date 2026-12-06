@@ -6,11 +6,11 @@ import { savePlants, getSavedPlants } from "./storage.js";
 async function init() {
 
     let plants = getSavedPlants()
-    if(plants === null){
+    if (plants === null) {
         plants = await fetchPlants()
         savePlants(plants)
     }
- 
+
     updateKpis(plants)
     displayPlants(plants)
 
@@ -110,19 +110,13 @@ async function init() {
         }
 
         if (sortSelect.value === "name-asc") {
-            sortedPlants.sort((a, b) => {
-                if (a.name < b.name) return -1;
-                if (a.name > b.name) return 1;
-                return 0;
-            });
+            sortedPlants.sort((a, b) => a.name.localeCompare(b.name));
         }
+
         if (sortSelect.value === "name-desc") {
-            sortedPlants.sort((a, b) => {
-                if (a.name < b.name) return 1;
-                if (a.name > b.name) return -1;
-                return 0;
-            });
+            sortedPlants.sort((a, b) => b.name.localeCompare(a.name));
         }
+
 
         const visiblePlants = sortedPlants.slice(0, visibleCount);
 
@@ -269,7 +263,7 @@ async function init() {
                 plants = plants.filter((plant) => plant.id != id);
 
                 updateKpis(plants);
-                 renderPlants();
+                renderPlants();
             }
         }
 
@@ -294,10 +288,9 @@ async function init() {
         }
     });
 
-    
+
     renderPlants();
 
 }
 
 init();
- 

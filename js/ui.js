@@ -13,7 +13,6 @@ export function updateKpis(plants) {
     const references = plants.filter((plant) => {
         return plant.quantity > 0;
     });
-
     // Calculate total quantity
     const totalQuantity = plants.reduce((total, plant) => {
         return total + plant.quantity;
@@ -27,7 +26,7 @@ export function updateKpis(plants) {
     // Update HTML
     kpiReferences.textContent = references.length;
     kpiQuantity.textContent = totalQuantity;
-    kpiValue.textContent = totalValue.toFixed(2);
+    kpiValue.textContent = totalValue.toFixed(2) + ` DH`;
 }
 
 // Display plants

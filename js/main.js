@@ -79,23 +79,25 @@ async function init() {
 
     let visibleCount = 8;
 
+    // filter plants function
     function getFilteredPlants() {
         const searchTerm = searchInput.value.trim().toLowerCase();
         const selectedCategory = categoryFilter.value;
 
         return plants.filter((plant) => {
 
+
             const matchSearch =
                 plant.name.toLowerCase().includes(searchTerm);
 
-            const matchCategory =
-                selectedCategory === "all" ||
+            const matchCategory = selectedCategory === "all" ||
                 plant.category === selectedCategory;
 
             return matchSearch && matchCategory;
         });
     }
 
+    //randerplants function
     function renderPlants() {
         const filteredPlants = getFilteredPlants();
 
@@ -146,7 +148,15 @@ async function init() {
         renderPlants();
     })
 
+    // sort select
+    sortSelect.addEventListener("change", () => {
+        visibleCount = 8;
+        renderPlants();
+
+    });
     renderPlants();
+
+
 
     // weather
     const cityInput = document.getElementById("city-input");
@@ -183,18 +193,15 @@ async function init() {
         }
     });
 
-    // sort select
-    sortSelect.addEventListener("change", () => {
-        visibleCount = 8;
-        renderPlants();
-    });
 
+    // plant form 
     const plantForm = document.getElementById("plant-form");
     const formSection = document.getElementById("form-section");
     const addPlantBtn = document.getElementById("add-plant-btn");
     const cancelBtn = document.getElementById("cancel-btn");
     const plantsGrid = document.getElementById("plants-grid");
     const plantId = document.getElementById("plant-id");
+
 
     // Show form for adding
     addPlantBtn.addEventListener("click", () => {
@@ -210,8 +217,8 @@ async function init() {
         plantId.value = "";
     });
 
-    // add or edite plants
 
+    // add or edite plants
     plantForm.addEventListener("submit", (e) => {
         e.preventDefault();
 
@@ -219,10 +226,9 @@ async function init() {
             return;
         }
 
-        const id = plantId.value;
 
         const newPlant = {
-            id: id ? id : Date.now(),
+            id: Date.now(),
             name: document.getElementById("plant-name").value.trim(),
             category: document.getElementById("plant-category").value.trim(),
             exposition: document.getElementById("plant-exposition").value,
@@ -231,15 +237,12 @@ async function init() {
             image: document.getElementById("plant-image").value
         };
 
-        if (id) {
-            const index = plants.findIndex((plant) => plant.id == id);
+          if (newPlant) {
+             plants.unshift(newPlant);
+ 
 
-            if (index !== -1) {
-                plants[index] = newPlant;
-            }
-
-        } else {
-            plants.unshift(newPlant);
+        }else{
+            return
         }
 
         savePlants(plants);
@@ -247,9 +250,9 @@ async function init() {
         renderPlants();
 
         plantForm.reset();
-        plantId.value = "";
-        formSection.classList.add("hidden");
+         formSection.classList.add("hidden");
     });
+
 
     // Delete and edit
 
@@ -264,7 +267,10 @@ async function init() {
 
                 updateKpis(plants);
                 renderPlants();
+
             }
+
+
         }
 
         // Edite
@@ -287,6 +293,7 @@ async function init() {
             }
         }
     });
+
 
 
     renderPlants();
